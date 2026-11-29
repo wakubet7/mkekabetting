@@ -709,18 +709,18 @@ const LOGOS = {"pmbet": "data:image/webp;base64,UklGRqwIAABXRUJQVlA4IKAIAABQOwCd
 /* ===== DATA: badilisha hapa ===== */
 // day: 0 = leo, 1 = kesho. conf: hi | md | lo
 const TIPS = [
-  {id:1, day:0, time:"18:00", league:"Premier League", home:"Leeds", away:"Coventry", market:"Over/Under", pick:"Over 1.5", odd:1.23, conf:"hi"},
-  {id:2, day:0, time:"18:00", league:"Premier League", home:"Manchester United", away:"Brentford", market:"Double Chance", pick:"1X", odd:1.38, conf:"md"},
-  {id:3, day:0, time:"20:30", league:"Premier League", home:"Ipswich", away:"Aston Villa", market:"Double Chance", pick:"X2", odd:1.30, conf:"hi"},
-  {id:4, day:0, time:"16:00", league:"La Liga", home:"Real Betis", away:"Rayo Vallecano", market:"Double Chance", pick:"12", odd:1.22, conf:"hi"},
-  {id:5, day:0, time:"20:30", league:"La Liga", home:"Elche", away:"Atletico Madrid", market:"1X2", pick:"2 (Atletico Madrid ashinde)", odd:1.47, conf:"md"},
-  {id:6, day:0, time:"20:30", league:"La Liga", home:"Real Madrid", away:"Alaves", market:"Over/Under", pick:"Over 2.5", odd:1.32, conf:"md"},
-  {id:7, day:0, time:"22:45", league:"Serie A", home:"Inter Milan", away:"Genoa", market:"1X2", pick:"1 (Inter Milan ashinde)", odd:1.30, conf:"hi"},
-  {id:8, day:0, time:"22:45", league:"Ligue 1", home:"PSG", away:"Lorient", market:"1X2", pick:"1 (PSG ashinde)", odd:1.21, conf:"hi"},
-  {id:9, day:0, time:"17:30", league:"Bundesliga", home:"Hamburger SV", away:"Bayern Munich", market:"BTTS", pick:"GG", odd:1.59, conf:"md"},
-  {id:10,day:0, time:"20:45", league:"Eredivisie", home:"PSV", away:"Go Ahead Eagles", market:"1X2", pick:"1 (PSV ashinde)", odd:1.22, conf:"hi"},
-  {id:11,day:0, time:"16:00", league:"CAF Champions League", home:"Young Africans", away:"MC Alger", market:"Over/Under", pick:"2nd Half Over 0.5", odd:1.36, conf:"md"},
-  {id:12,day:0, time:"19:00", league:"CAF Champions League", home:"Pyramids", away:"Maghreb Fez", market:"1X2", pick:"1 (Pyramids ashinde)", odd:1.43, conf:"md"},
+  {id:1, day:0, time:"15:00", league:"Premier League", home:"Everton", away:"Liverpool", market:"Double Chance", pick:"12", odd:1.26, conf:"hi"},
+  {id:2, day:0, time:"17:05", league:"Premier League", home:"Brighton", away:"Newcastle", market:"Double Chance", pick:"12", odd:1.21, conf:"hi"},
+  {id:3, day:0, time:"17:05", league:"Premier League", home:"Crystal Palace", away:"Hull City", market:"Over/Under", pick:"Over 1.5", odd:1.25, conf:"hi"},
+  {id:4, day:0, time:"17:05", league:"Premier League", home:"Fulham", away:"Bournemouth", market:"Over/Under", pick:"Over 1.5", odd:1.25, conf:"hi"},
+  {id:5, day:0, time:"19:30", league:"Premier League", home:"Arsenal", away:"Manchester City", market:"Double Chance", pick:"12", odd:1.29, conf:"hi"},
+  {id:6, day:0, time:"20:00", league:"Serie A", home:"AS Roma", away:"Monza", market:"1X2", pick:"1 (AS Roma ashinde)", odd:1.2, conf:"hi"},
+  {id:7, day:0, time:"22:45", league:"Serie A", home:"Como", away:"Juventus", market:"Over/Under", pick:"Over 1.5", odd:1.25, conf:"hi"},
+  {id:8, day:0, time:"22:45", league:"Ligue 1", home:"Lyon", away:"Monaco", market:"Double Chance", pick:"1X", odd:1.37, conf:"md"},
+  {id:9, day:0, time:"21:30", league:"Bundesliga", home:"Dortmund", away:"Bayer Leverkusen", market:"Double Chance", pick:"1X", odd:1.36, conf:"md"},
+  {id:10,day:0, time:"18:15", league:"La Liga", home:"Deportivo La Coruna", away:"Barcelona", market:"Over/Under", pick:"Over 2.5", odd:1.24, conf:"hi"},
+  {id:11,day:0, time:"23:30", league:"Liga Portugal", home:"FC Porto", away:"Sporting CP", market:"Over/Under", pick:"Over 1.5", odd:1.26, conf:"hi"},
+  {id:12,day:0, time:"16:00", league:"CAF Champions League", home:"Simba SC", away:"Orlando Pirates", market:"Double Chance", pick:"12", odd:1.35, conf:"md"},
 ];
 // Kampuni: name, logo (kutoka LOGOS), promo (acha "" kama hakuna), offer = ofa kubwa, offerNote = masharti mafupi
 // Ofa zimekusanywa Oktoba 2026 kutoka vyanzo vya umma; zihakiki mara kwa mara.
@@ -758,7 +758,7 @@ const BOOKS = [
 ];
 // TAREHE YA MKEKA: badilisha hii kila unapoweka mikeka mipya (YYYY-MM-DD).
 // Tarehe kwenye hero na kwenye kadi za code haibadiliki yenyewe.
-const MKEKA_DATE = "2026-11-28";
+const MKEKA_DATE = "2026-11-29";
 // Code za mkeka. Kadi inaweza kuwa na date:"YYYY-MM-DD" yake (bila hivyo inatumia MKEKA_DATE). Ya kwanza ndiyo "Mkeka wa Siku" kwenye tiketi ya juu.
 // book lazima ilingane na jina kwenye BOOKS (ili kiungo na rangi vipatikane)
 // Kampuni Bora kwa Sasa: chagua kampuni (jina sawa na BOOKS) na sababu
@@ -770,7 +770,7 @@ const MONTH_PICK = {book:"Meridianbet", month:"Oktoba 2026",
 // n na odds (hiari): idadi ya mechi na jumla ya odds kama mechi hazipo kwenye TIPS
 // tips (hiari): mechi za mkeka zilizoandikwa moja kwa moja (time, home, away, pick, odd) badala ya ids
 const CODES = [
-  {title:"Mkeka wa Siku", book:"Meridianbet", code:"1883447", ids:[], tips:[
+  {title:"Mkeka wa Siku", date:"2026-11-28", book:"Meridianbet", code:"1883447", ids:[], tips:[
     {time:"16:00", home:"Real Betis Seville", away:"Rayo Vallecano", pick:"1 (Real Betis ashinde)", odd:1.64},
     {time:"18:00", home:"Leeds United", away:"Coventry City", pick:"1 (Leeds ashinde)", odd:1.5},
     {time:"18:15", home:"Malaga CF", away:"Athletic Bilbao", pick:"2 (Athletic Bilbao ashinde)", odd:1.75},
@@ -780,6 +780,17 @@ const CODES = [
 ];
 // Matokeo ya nyuma: d = tarehe (YYYY-MM-DD), won: 1 = imeingia, 0 = umechanika
 const RESULTS = [
+  {d:"2026-11-28",league:"Premier League",match:"Leeds – Coventry",market:"Over/Under",pick:"Over 1.5",odd:1.23,score:"3–0",won:1},
+  {d:"2026-11-28",league:"Premier League",match:"Manchester United – Brentford",market:"Double Chance",pick:"1X",odd:1.38,score:"0–4",won:0},
+  {d:"2026-11-28",league:"Premier League",match:"Ipswich – Aston Villa",market:"Double Chance",pick:"X2",odd:1.3,score:"2–2",won:1},
+  {d:"2026-11-28",league:"La Liga",match:"Real Betis – Rayo Vallecano",market:"Double Chance",pick:"12",odd:1.22,score:"0–1",won:1},
+  {d:"2026-11-28",league:"La Liga",match:"Elche – Atletico Madrid",market:"1X2",pick:"2",odd:1.47,score:"2–3",won:1},
+  {d:"2026-11-28",league:"La Liga",match:"Real Madrid – Alaves",market:"Over/Under",pick:"Over 2.5",odd:1.32,score:"1–2",won:1},
+  {d:"2026-11-28",league:"Serie A",match:"Inter Milan – Genoa",market:"1X2",pick:"1",odd:1.3,score:"4–0",won:1},
+  {d:"2026-11-28",league:"Ligue 1",match:"PSG – Lorient",market:"1X2",pick:"1",odd:1.21,score:"2–0",won:1},
+  {d:"2026-11-28",league:"Bundesliga",match:"Hamburger SV – Bayern Munich",market:"BTTS",pick:"GG",odd:1.59,score:"0–0",won:0},
+  {d:"2026-11-28",league:"Eredivisie",match:"PSV – Go Ahead Eagles",market:"1X2",pick:"1",odd:1.22,score:"4–0",won:1},
+  {d:"2026-11-28",league:"CAF Champions League",match:"Pyramids – Maghreb Fez",market:"1X2",pick:"1",odd:1.43,score:"2–0",won:1},
   {d:"2026-11-27",league:"Premier League",match:"Nottingham Forest – Chelsea",market:"Over/Under",pick:"Over 1.5",odd:1.27,score:"3–2",won:1},
   {d:"2026-11-27",league:"Ligue 1",match:"Brest – Paris FC",market:"Double Chance",pick:"12",odd:1.31,score:"1–0",won:1},
   {d:"2026-11-27",league:"Bundesliga",match:"Werder Bremen – Borussia Monchengladbach",market:"Double Chance",pick:"1X",odd:1.21,score:"3–3",won:1},
