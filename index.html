@@ -43,7 +43,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--f-display);line-height:1.02;letter-spacing:.005em;text-wrap:balance;margin:0}
 h2{font-size:clamp(2rem,4.5vw,2.8rem);text-transform:uppercase}
 h3{font-size:1.35rem}
-.eyebrow{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.eyebrow{font-family:var(--f-body);font-size:.84rem;font-weight:600;letter-spacing:.01em;color:var(--muted)}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 .95rem/1 var(--f-body);padding:.85em 1.2em;border-radius:999px;border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:transform .12s, background .15s}
 .btn:active{transform:scale(.97)}
@@ -78,6 +78,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .nav ul a{display:block;white-space:nowrap;padding:.5em .6em;border-radius:6px;text-decoration:none;font-weight:500;font-size:.95rem;opacity:.9}
 .nav ul a:hover{background:#000;opacity:1}
 @media (min-width:1121px){.nav{gap:10px}.nav ul{gap:0}.nav ul a{padding:.5em .4em;font-size:.9rem}}
+@media (min-width:1121px){.nav ul a{padding:.5em .34em;font-size:.84rem}.nav ul{flex-shrink:0}.nav .logo{min-width:0;flex:0 1 auto}}
 @media (min-width:1121px){.nav ul{border:1.5px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}.nav ul li+li{border-left:1px solid rgba(255,255,255,.28)}.nav ul a{border-radius:0}}
 @media (max-width:1120px){.nav ul li+li{border-top:1px solid rgba(255,255,255,.2)}}
 .icon-btn{background:rgba(255,255,255,.12);border:0;color:inherit;width:38px;height:38px;border-radius:8px;cursor:pointer;display:grid;place-items:center;flex:none}
@@ -128,9 +129,10 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .t-hint{font-size:.78rem;color:var(--muted);margin:8px 18px 12px}
 .barcode{height:30px;margin:0 18px 16px;background:repeating-linear-gradient(90deg,var(--fg) 0 2px,transparent 2px 4px,var(--fg) 4px 5px,transparent 5px 9px,var(--fg) 9px 12px,transparent 12px 14px);opacity:.75;border-radius:2px}
 
-section{padding-block:48px}
-#kampuni-ya-mwezi{padding-bottom:24px}#kampuni{padding-top:32px}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+section{padding-block:34px}
+@media (max-width:600px){section{padding-block:26px}}
+#kampuni-ya-mwezi{padding-bottom:18px}#kampuni{padding-top:24px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
 .sec-head p{margin:.4em 0 0;color:var(--muted);max-width:40em}
 
 /* Tips */
@@ -349,6 +351,22 @@ select,input[type=number],input[type=text]{font:inherit;color:var(--fg);backgrou
 .join .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .join .btn-dark{background:var(--gold-ink);color:var(--gold)}
 
+/* makala */
+.sec-sub{margin:0;color:var(--muted);max-width:44ch}
+.arts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.art{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.art:hover,.art:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.10);border-color:var(--gold)}
+.art .a-img{display:block;width:100%;height:auto;aspect-ratio:1200/670;background:var(--surface-2)}
+.art .a-txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.a-cat{align-self:flex-start;font-size:.74rem;font-weight:700;color:var(--pitch);background:color-mix(in srgb,var(--pitch) 12%,transparent);border-radius:999px;padding:.2em .65em}
+:root[data-theme="dark"] .a-cat{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .a-cat{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}}
+.art h3{font-size:1.2rem;line-height:1.1}
+.art p{margin:0;color:var(--muted);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.art .a-more{margin-top:auto;padding-top:4px;font-size:.85rem;font-weight:700;color:var(--fg)}
+.art .a-more::after{content:" →";color:var(--gold)}
+@media (max-width:560px){.arts{grid-template-columns:1fr;gap:12px}.art{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center}.art .a-img{margin:10px 0 10px 10px;width:122px;border-radius:8px}.art .a-txt{padding:12px 14px 12px 12px;gap:5px}.art h3{font-size:1.02rem}.art p{display:none}}
 footer{background:var(--foot-bg);border-top:3px solid var(--gold);padding-block:40px;color:var(--foot-fg);font-size:.86rem}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
@@ -359,6 +377,67 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 .slipbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--pitch);color:var(--pitch-ink);display:flex;justify-content:center;gap:16px;align-items:center;border-top:3px solid var(--gold);transform:translateY(110%);transition:transform .25s}
 .slipbar:not(.show){visibility:hidden}
 .slipbar.show{transform:none}
+/* Maboresho Desemba 2026 */
+.sec-head .eyebrow{color:var(--pitch)}
+:root[data-theme="dark"] .sec-head .eyebrow{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec-head .eyebrow{color:var(--gold)}}
+.proof{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;padding:.4em .9em;border:1.5px solid var(--gold);border-radius:999px;font-size:.9rem;font-weight:600;background:rgba(0,0,0,.18)}
+.proof b{color:var(--gold)}
+.proof .sep{opacity:.5}
+.t-status{display:block;padding:8px 18px;font-size:.86rem;font-weight:600;background:color-mix(in srgb,var(--gold) 14%,transparent);border-bottom:1px solid var(--line)}
+.t-status .cd{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:700;color:var(--pitch)}
+:root[data-theme="dark"] .t-status .cd{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .t-status .cd{color:var(--gold)}}
+.t-status.live{background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.t-status.done{background:var(--surface-2);color:var(--muted)}
+.live-dot{display:inline-block;margin-right:6px;vertical-align:1px;width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 60%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+.rs{display:inline-block;margin-left:6px;font-size:.7rem;font-weight:700;padding:.1em .5em;border-radius:999px;vertical-align:1px}
+.rs.live{background:var(--coral);color:#fff}.rs.done{background:var(--line);color:var(--muted)}
+.cc{display:inline-block;font-family:var(--f-mono);font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:.1em .4em;margin-right:6px;border-radius:4px;background:var(--pitch);color:var(--pitch-ink);vertical-align:1px}
+.code-soon{padding:12px;border:2px dashed var(--line);border-radius:8px;color:var(--muted);font-weight:600;text-align:center}
+.builder{align-items:start;grid-template-areas:"picks calc" "promo calc"}
+.b-picks{grid-area:picks}.b-calc{grid-area:calc}
+.calc-bc{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.calc-bc .barcode{margin:0;min-height:30px}
+.calc-bc small{font-family:var(--mono,monospace);font-size:.72rem;letter-spacing:.18em;text-align:center;opacity:.6}
+@media (min-width:861px){.b-calc{align-self:stretch;display:flex;flex-direction:column}.b-calc #clearSlip{align-self:flex-start}.calc-bc{flex:1}.calc-bc .barcode{flex:1}}
+.calc-promo{grid-area:promo;align-self:stretch;position:relative;overflow:hidden;border-radius:var(--r);padding:22px;color:#fff;background:var(--pm,#3B3346);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-content:center;border:2px solid var(--gold)}
+.calc-promo::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(233,164,0,.35),transparent 70%);pointer-events:none}
+.calc-promo .cp-top{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.calc-promo .cp-top img,.calc-promo .cp-top .mono{width:96px;height:44px;border-radius:8px;object-fit:cover}
+.calc-promo .cp-tag{font-size:.78rem;font-weight:700;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:.25em .7em;margin-left:auto;white-space:nowrap}
+.calc-promo h3{font-size:1.6rem;line-height:1.05;margin:0;color:#fff}
+.calc-promo p{margin:6px 0 0;font-size:.9rem;opacity:.85}
+.calc-promo ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:.88rem}
+.calc-promo li::before{content:"✓ ";color:var(--gold);font-weight:700}
+.calc-promo .cp-side{display:grid;gap:10px;align-content:center;min-width:200px}
+.calc-promo .code-box{background:rgba(255,255,255,.08);color:#fff}
+.calc-promo .code-box .eyebrow{color:rgba(255,255,255,.75)}
+.calc-promo .cp-fine{grid-column:1/-1;font-size:.74rem;opacity:.7;margin:0}
+@media (max-width:860px){.builder{grid-template-areas:"picks" "calc" "promo"}}
+@media (max-width:560px){.calc-promo{grid-template-columns:minmax(0,1fr)}.calc-promo .cp-side{min-width:0}}
+.try-ticket{margin-top:10px}
+.stat.hero-stat .v{color:var(--pitch);font-size:2rem}
+:root[data-theme="dark"] .stat.hero-stat .v{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stat.hero-stat .v{color:var(--gold)}}
+.codebar{position:fixed;left:0;right:0;bottom:0;z-index:29;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--pitch);color:var(--pitch-ink);display:none;align-items:center;gap:10px;border-top:3px solid var(--gold)}
+.codebar .lbl{font-size:.74rem;opacity:.85;line-height:1.1}
+.codebar .code{font-size:1.1rem;color:var(--gold)}
+.codebar .btn{margin-left:auto;white-space:nowrap}
+.codebar .btn+.btn{margin-left:0}
+@media (max-width:760px){
+  .codebar.show{display:flex}
+  body.has-codebar footer{padding-bottom:84px}
+}
+@media (max-width:860px){
+  .hero-grid .ticket{order:-1;transform:none;margin-bottom:8px}
+  .hero{padding-block:28px 44px}
+}
+@media (max-width:600px){
+  .hero h1 .h1-long{display:none}
+  .hero h1{font-size:clamp(2.2rem,11vw,3.2rem)}
+}
 </style>
 </head>
 <body>
@@ -385,6 +464,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <li><a href="#matokeo">Matokeo</a></li>
       <li><a href="#kampuni">Kampuni</a></li>
       <li><a href="#miongozo">Miongozo</a></li>
+      <li><a href="#makala">Makala</a></li>
       <li><a href="mawasiliano.html">Wasiliana Nasi</a></li>
     </ul>
     <span class="age-badge" title="Kwa watu wazima tu">18+</span>
@@ -396,8 +476,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 <div class="hero weave" id="juu">
   <div class="wrap hero-grid">
     <div>
+      <p class="proof" id="proof" hidden></p>
       <p class="eyebrow" style="color:var(--gold)" id="todayLabel">Mkeka wa leo</p>
-      <h1>Mkeka wa leo <em>umechambuliwa</em> weka dau lako sasa</h1>
+      <h1>Mkeka wa leo <em>umechambuliwa</em><span class="h1-long"> weka dau lako sasa</span></h1>
       <p class="lead">Tips za kila siku kwa ligi kuu za Tanzania na Ulaya, odds zilizolinganishwa, na kikokotoo kinachokuonyesha unachoweza kushinda kabla hujaweka dau.</p>
       <div class="ctas">
         <a class="btn btn-gold" href="#mkeka">Tazama mkeka wa leo</a>
@@ -411,6 +492,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     </div>
     <aside class="ticket" aria-label="Mkeka wa siku">
       <div class="t-head"><strong>Mkeka wa Siku</strong><span class="num eyebrow" id="ticketDate"></span></div>
+      <div class="t-status" id="tStatus" hidden></div>
       <div class="t-book">
         <div class="book-id"><span id="tBookLogo"></span>
           <div><div class="eyebrow">Mkeka umetengenezwa kwenye</div><b id="tBookName"></b></div></div>
@@ -471,7 +553,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
         </div>
       </div>
       <div class="builder">
-        <div class="panel">
+        <div class="panel b-picks">
           <h3 style="margin-bottom:8px">Mechi kwenye mkeka (<span id="pickCount" class="num">0</span>)</h3>
           <ul class="picks" id="picks"></ul>
           <div class="manual">
@@ -480,7 +562,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
             <button class="btn btn-gold btn-sm" id="addManual">Ongeza</button>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel b-calc">
           <div class="field">
             <label for="stake">Dau (TSh)</label>
             <input id="stake" type="number" min="0" step="500" value="2000" inputmode="numeric">
@@ -497,7 +579,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
             <div><span>Unaweza kupata</span><span class="num big" id="cNet">TSh 0</span></div>
           </div>
           <button class="btn btn-ghost btn-sm" id="clearSlip" style="margin-top:14px">Futa mkeka</button>
+          <div class="calc-bc" aria-hidden="true"><div class="barcode"></div><small>MKEKABETTING.COM</small></div>
         </div>
+        <aside class="calc-promo" id="calcPromo" aria-label="Ofa ya PMBet"></aside>
       </div>
     </div>
   </section>
@@ -540,7 +624,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
           <div id="marketBars"></div>
         </div>
       </div>
-      <div class="sub-head"><h3>Matokeo ya Mikeka ya Code</h3></div>
+      <div class="sub-head" id="pastHead"><h3>Matokeo ya Mikeka ya Code</h3></div>
       <div class="past-slips" id="pastSlips"></div>
       <div class="more-wrap"><button class="btn btn-ghost btn-sm" id="pastMore" hidden aria-expanded="false" aria-controls="pastSlips">Onyesha zaidi</button></div>
       <div class="sub-head"><h3>Tips zote</h3>
@@ -627,6 +711,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     </div>
   </section>
 
+  <section id="makala">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Soma zaidi</p>
+          <h2>Makala</h2>
+        </div>
+        <p class="sec-sub">Miongozo ya kusoma odds, kusimamia pesa zako na kubeti kwa akili zaidi.</p>
+      </div>
+      <div class="arts" id="arts"></div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="rg weave">
@@ -681,7 +778,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     </div>
     <div>
       <h4>Kurasa</h4>
-      <ul><li><a href="#mkeka">Mkeka wa Leo</a></li><li><a href="#kikokotoo">Tengeneza Mkeka</a></li><li><a href="#code">Code za Mikeka</a></li><li><a href="#matokeo">Matokeo</a></li><li><a href="#kampuni">Kampuni</a></li><li><a href="#miongozo">Miongozo</a></li><li><a href="mawasiliano.html">Wasiliana Nasi</a></li></ul>
+      <ul><li><a href="#mkeka">Mkeka wa Leo</a></li><li><a href="#kikokotoo">Tengeneza Mkeka</a></li><li><a href="#code">Code za Mikeka</a></li><li><a href="#matokeo">Matokeo</a></li><li><a href="#kampuni">Kampuni</a></li><li><a href="#miongozo">Miongozo</a></li><li><a href="#makala">Makala</a></li><li><a href="mawasiliano.html">Wasiliana Nasi</a></li></ul>
     </div>
     <div>
       <h4>Taarifa</h4>
@@ -697,6 +794,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   </div>
 </div>
 
+<div class="codebar" id="codebar" aria-label="Code ya Mkeka wa Siku">
+  <div><div class="lbl">Mkeka wa Siku</div><div class="code num" id="cbCode"></div></div>
+  <button class="btn btn-gold btn-sm" id="cbCopy">Nakili</button>
+  <a class="btn btn-ghost btn-sm" id="cbJoin" href="#" target="_blank" rel="sponsored noopener" style="color:inherit;border-color:rgba(255,255,255,.5)">Jiunge</a>
+</div>
 <div class="slipbar" id="slipbar" role="status">
   <span><b class="num" id="sbCount">0</b> mechi · odds <b class="num" id="sbOdds">1.00</b></span>
   <a class="btn btn-gold btn-sm" href="#kikokotoo">Fungua mkeka</a>
@@ -904,22 +1006,60 @@ $("#tBookLink").textContent = "Fungua " + tBook.name;
 $("#tCode").textContent = TICKET.code;
 if(TICKET.date) $("#ticketDate").textContent = dLabel(new Date(TICKET.date+"T12:00:00"));
 if(tBook.promo){ $("#tPromo").hidden=false; $("#tPromoCode").textContent=tBook.promo; $("#tPromoBtn").addEventListener("click",e=>copyText(tBook.promo,e.currentTarget)); }
-$("#ticketRows").innerHTML = ticketTips.map(t=>`
+// Muda wa mechi (saa za Afrika Mashariki, UTC+3); mechi huchukuliwa kuisha baada ya dakika 115
+const tDay = TICKET.date || MKEKA_DATE;
+const kick = t => { const d = new Date(`${tDay}T${t.time}:00+03:00`); if(t.time < "06:00") d.setDate(d.getDate()+1); return d; };
+const MATCH_MS = 115*60*1000;
+$("#ticketRows").innerHTML = ticketTips.map((t,i)=>`
   <div class="t-row"><div class="m">${t.home} – ${t.away}</div><div class="o num">${t.odd.toFixed(2)}</div>
-  <div class="p">${t.time} · ${t.pick}</div></div>`).join("");
+  <div class="p">${t.time} · ${t.pick}<span class="rs" id="rs${i}" hidden></span></div></div>`).join("");
+function tickStatus(){
+  const now = Date.now(), ks = ticketTips.map(kick);
+  ks.forEach((k,i)=>{ const el=$("#rs"+i); if(!el) return;
+    if(now>=k.getTime()+MATCH_MS){ el.hidden=false; el.className="rs done"; el.textContent="Imeisha"; }
+    else if(now>=k.getTime()){ el.hidden=false; el.className="rs live"; el.textContent="Inaendelea"; }
+    else el.hidden=true; });
+  if(!ks.length) return;
+  const first = Math.min(...ks.map(k=>k.getTime())), end = Math.max(...ks.map(k=>k.getTime()))+MATCH_MS;
+  const box = $("#tStatus"); box.hidden=false;
+  if(now < first){
+    const sec = Math.floor((first-now)/1000), d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60), x=sec%60;
+    const p = n => String(n).padStart(2,"0");
+    const txt = d>0 ? `${d}s ${h}h ${p(m)}m` : `${p(h)}:${p(m)}:${p(x)}`;
+    box.className="t-status"; box.innerHTML = `⏱ Mechi ya kwanza inaanza baada ya <span class="cd">${txt}</span>`;
+  } else if(now < end){
+    box.className="t-status live"; box.innerHTML = `<span class="live-dot" aria-hidden="true"></span> Mechi zinaendelea`;
+  } else {
+    box.className="t-status done"; box.textContent = "✓ Mechi zote zimeisha";
+  }
+}
+tickStatus(); setInterval(tickStatus, 1000);
 $("#ticketTotal").textContent = totalOdds(ticketTips).toFixed(2);
 $("#tCodeBtn").addEventListener("click", e => copyText(TICKET.code, e.currentTarget));
+// Kibao cha code chini kwenye simu: kinaonekana ukipita mkeka wa juu
+let ticketVisible = true;
+$("#cbCode").textContent = TICKET.code; $("#cbJoin").href = tBook.link; $("#cbJoin").textContent = "Jiunge " + tBook.name;
+$("#cbCopy").addEventListener("click", e => copyText(TICKET.code, e.currentTarget, "✓"));
+function syncCodebar(){
+  const on = !ticketVisible && !(typeof slip!=="undefined" && slip.length) && !(TICKET.date && TICKET.date < MKEKA_DATE);
+  $("#codebar").classList.toggle("show", on); document.body.classList.toggle("has-codebar", on);
+}
+if("IntersectionObserver" in window){
+  const cbObs = new IntersectionObserver(es => { ticketVisible = es[0].isIntersecting; syncCodebar(); });
+  cbObs.observe($(".ticket"));
+}
 
 
 // Code cards
 $("#codes").innerHTML = CODES.map((c,i)=>{
   const b = bookBy(c.book), list = c.tips || tipsOf(c.ids);
+  const stale = c.date && c.date < MKEKA_DATE;
   return `<article class="code-card">
     <div class="ch"><div class="book-id">${logoImg(b,"logo-sm")}
-      <div><h3>${c.title}</h3><div class="meta">${b.name} · mechi ${c.n ?? list.length}</div></div></div>
-      <span class="odds-pill">${(c.odds ?? totalOdds(list)).toFixed(2)}</span></div>
-    <div class="code-box"><span class="code num">${c.code}</span><button class="btn btn-gold btn-sm" data-code="${c.code}">Nakili</button></div>
-    <div class="code-date"><span class="eyebrow">Tarehe</span><b>${dLabel(new Date((c.date||MKEKA_DATE)+"T12:00:00"))}</b></div>
+      <div><h3>${c.title}</h3><div class="meta">${b.name}${stale?'':` · mechi ${c.n ?? list.length}`}</div></div></div>
+      ${stale?'':`<span class="odds-pill">${(c.odds ?? totalOdds(list)).toFixed(2)}</span>`}</div>
+    ${stale?`<div class="code-soon">Code mpya inakuja</div>`:`<div class="code-box"><span class="code num">${c.code}</span><button class="btn btn-gold btn-sm" data-code="${c.code}">Nakili</button></div>
+    <div class="code-date"><span class="eyebrow">Tarehe</span><b>${dLabel(new Date((c.date||MKEKA_DATE)+"T12:00:00"))}</b></div>`}
     ${b.promo?`<div class="join-strip">Huna akaunti ${b.name}? Jisajili kwa promo code <b class="num">${b.promo}</b> <button class="linkbtn" data-code="${b.promo}">Nakili</button></div>`:`<div class="join-strip">Huna akaunti ${b.name}? Jisajili bure, hakuna promo code inayohitajika.</div>`}
     <div class="acts"><a class="btn btn-gold btn-sm" href="${b.link}" target="_blank" rel="sponsored noopener">Jiunge na ${b.name}</a><a class="btn btn-ghost btn-sm" href="${b.link}" target="_blank" rel="sponsored noopener">Bet sasa</a></div>
   </article>`;}).join("");
@@ -937,13 +1077,23 @@ function renderResults(){
   const profit = rows.reduce((a,r)=>a+(r.won?r.odd-1:-1),0);
   const avg = n ? rows.reduce((a,r)=>a+r.odd,0)/n : 0;
   const last = rows.slice(-10);
+  let run=0, best=0; rows.forEach(r=>{ run = r.won ? run+1 : 0; if(run>best) best=run; });
   $("#stats").innerHTML = `
-    <div class="stat"><div class="k">Tips</div><div class="v">${n}</div></div>
-    <div class="stat"><div class="k">Zilizoingia</div><div class="v">${w}<span style="font-size:.9rem;color:var(--muted)"> / ${n-w} zimechanika</span></div></div>
-    <div class="stat"><div class="k">Asilimia ya ushindi</div><div class="v">${n?Math.round(w/n*100):0}%</div></div>
+    <div class="stat hero-stat"><div class="k">Asilimia ya ushindi</div><div class="v">${n?Math.round(w/n*100):0}%</div></div>
+    <div class="stat"><div class="k">Zilizoingia · kati ya tips ${n}</div><div class="v">${w}<span style="font-size:.9rem;color:var(--muted)"> / ${n-w} zimechanika</span></div></div>
+    <div class="stat"><div class="k">Mfululizo bora wa ushindi</div><div class="v">${best}</div></div>
     <div class="stat"><div class="k">Faida (units) · ROI</div><div class="v ${profit>=0?'pos':'neg'}">${profit>=0?'+':''}${profit.toFixed(2)}<span style="font-size:.9rem"> · ${n?(profit/n*100).toFixed(0):0}%</span></div></div>
     <div class="stat form"><div class="k">Fomu (tips 10 za mwisho) · odds wastani ${avg.toFixed(2)}</div>
       <div class="dots">${last.map(r=>`<span class="dot ${r.won?'w':'l'}" title="${r.match}: ${r.won?'Umeshinda':'Umechanika'}">${r.won?'W':'L'}</span>`).join("")}</div></div>`;
+  // Ushahidi juu ya ukurasa: jana + mwezi huu (tips zote za mwezi, bila kujali kichujio)
+  {
+    const real = RESULTS.filter(r=>!r.pp), y = real.filter(r=>r.d===lastDate), mo = real.filter(r=>r.d.slice(0,7)===MKEKA_DATE.slice(0,7));
+    const mName = ["Januari","Februari","Machi","Aprili","Mei","Juni","Julai","Agosti","Septemba","Oktoba","Novemba","Desemba"][+MKEKA_DATE.slice(5,7)-1];
+    const parts = [];
+    if(y.length) parts.push(`Jana: <b>${y.filter(r=>r.won).length}/${y.length}</b> zimeingia ✓`);
+    if(mo.length) parts.push(`${mName} hadi sasa: <b>${Math.round(mo.filter(r=>r.won).length/mo.length*100)}%</b>`);
+    if(parts.length){ $("#proof").innerHTML = parts.join('<span class="sep">·</span>'); $("#proof").hidden=false; }
+  }
   drawProfit(rows);
   // by market
   const mk = {};
@@ -1014,6 +1164,7 @@ $("#pastSlips").innerHTML = PAST_SLIPS.map(p=>{ const b=bookBy(p.book); return `
     <div class="row"><span>Code <b class="num">${p.code}</b></span><span class="odds-pill">${p.odds.toFixed(2)}</span></div>
   </div>`;}).join("");
 
+$("#pastHead").hidden = !PAST_SLIPS.length; $("#pastSlips").hidden = !PAST_SLIPS.length;
 // Matokeo ya mikeka ya code: kompyuta 8, simu 6, mengine kwa "Onyesha zaidi"
 (function(){
   const box=$("#pastSlips"), btn=$("#pastMore"), mq=matchMedia("(max-width:760px)");
@@ -1030,6 +1181,22 @@ $("#pastSlips").innerHTML = PAST_SLIPS.map(p=>{ const b=bookBy(p.book); return `
 // Leagues
 [...new Set(TIPS.map(t=>t.league))].forEach(l => { const o=document.createElement("option"); o.value=l; o.textContent=l; $("#leagueSel").appendChild(o); });
 
+const CC = {"Premier League":"ENG","Championship":"ENG","La Liga":"ESP","La Liga 2":"ESP","Copa del Rey":"ESP","Serie A":"ITA","Coppa Italia":"ITA","Bundesliga":"GER","DFB Pokal":"GER","Ligue 1":"FRA","Ligue 2":"FRA","Eredivisie":"NED","Liga Portugal":"POR","Liga Portugal 2":"POR","Super Lig":"TUR","Saudi Pro League":"KSA","Efbet League":"BUL","Vtora Liga":"BUL","Superliga":"DEN","Eliteserien":"NOR","Allsvenskan":"SWE","Premiership":"SCO","NBC Premier League":"TZA","Egypt Premier League":"EGY","Egypt Cup":"EGY","Algeria Ligue 1":"ALG","Algeria Ligue 2":"ALG","Botola Pro 1":"MAR","Champions League":"UCL","Europa League":"UEL","Conference League":"UECL","CAF Champions League":"CAF","CAF Confederation Cup":"CAF","UEFA Nations League":"UNL","Africa Cup of Nations":"AFCON","Jordan Cup":"JOR","Liga Leumit":"ISR","Romania Liga 2":"ROU","Cameroon Elite 1":"CMR","Copa Venezuela":"VEN","Slovenian Cup":"SVN"};
+const ccOf = l => CC[l] ? `<span class="cc">${CC[l]}</span>` : "";
+// Ofa ya PMBet chini ya kikokotoo
+(function(){
+  const b = BOOKS.find(x=>x.name==="PMBet"); const box = $("#calcPromo"); if(!b||!box){ if(box) box.hidden=true; return; }
+  box.style.setProperty("--pm", b.color);
+  box.innerHTML = `<div class="cp-top">${logoImg(b,"cp-logo")}<span class="cp-tag">Ofa ya wiki</span></div>
+    <div><h3>${b.offer}</h3><p>${b.offerNote}</p>
+      <ul>${(b.points||[]).slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    <div class="cp-side">
+      ${b.promo?`<div class="code-box"><div><div class="eyebrow">Promo code</div><span class="code num">${b.promo}</span></div><button class="btn btn-gold btn-sm" data-code="${b.promo}">Nakili</button></div>`:""}
+      <a class="btn btn-gold" href="${b.link}" target="_blank" rel="sponsored noopener">Jisajili ${b.name}</a>
+    </div>
+    <p class="cp-fine">18+ · Masharti yanatumika · Cheza kwa kiasi</p>`;
+  box.addEventListener("click", e => { const c=e.target.closest("[data-code]"); if(c) copyText(c.dataset.code, c); });
+})();
 let tipsOpen = false;
 $("#tipsMore").addEventListener("click", ()=>{ tipsOpen = !tipsOpen; renderTips(); });
 function renderTips(){
@@ -1045,7 +1212,7 @@ function renderTips(){
     const on = slip.some(s=>s.id===t.id);
     return `<div class="tip">
       <div class="time num">${t.time}</div>
-      <div class="mwrap"><div class="league">${t.league}</div><div class="match">${t.home} – ${t.away}</div></div>
+      <div class="mwrap"><div class="league">${ccOf(t.league)}${t.league}</div><div class="match">${t.home} – ${t.away}</div></div>
       <div class="pick"><b>${t.pick}</b><span>${t.market}</span></div>
       <span class="conf ${t.conf}">${confLabel[t.conf]}</span>
       <div class="odd num">${t.odd.toFixed(2)}</div>
@@ -1071,9 +1238,10 @@ function renderSlip(){
   $("#picks").innerHTML = slip.length ? slip.map((s,i)=>`
     <li><div style="min-width:0"><div style="font-weight:600">${s.label}</div><div class="note" style="margin:0">${s.sub}</div></div>
     <b class="num">${s.odd.toFixed(2)}</b><button class="rm" data-i="${i}" aria-label="Ondoa ${s.label}">✕</button></li>`).join("")
-    : `<li style="display:block;color:var(--muted)">Mkeka wako uko tupu. Bonyeza <b>+</b> kwenye tips za juu au weka odds hapa chini.</li>`;
+    : `<li style="display:block;color:var(--muted)">Mkeka wako uko tupu. Bonyeza <b>+</b> kwenye tips za juu au weka odds hapa chini.<br><button class="btn btn-gold btn-sm try-ticket" id="tryTicket">Jaribu na Mkeka wa Siku</button></li>`;
   calc();
   $("#slipbar").classList.toggle("show", slip.length>0);
+  if(typeof syncCodebar==="function") syncCodebar();
 }
 function calc(){
   const odds = slip.reduce((a,s)=>a*s.odd,1);
@@ -1087,7 +1255,9 @@ function calc(){
   $("#cNet").textContent = fmtTsh(gross - tax);
   $("#sbCount").textContent = slip.length; $("#sbOdds").textContent = odds.toFixed(2);
 }
-$("#picks").addEventListener("click", e=>{ const b=e.target.closest(".rm"); if(!b) return; slip.splice(+b.dataset.i,1); save(); renderSlip(); renderTips(); });
+$("#picks").addEventListener("click", e=>{
+  if(e.target.closest("#tryTicket")){ slip = ticketTips.map((t,i)=>({id:"t"+i, label:`${t.home} – ${t.away}`, sub:t.pick, odd:t.odd})); save(); renderSlip(); renderTips(); return; }
+  const b=e.target.closest(".rm"); if(!b) return; slip.splice(+b.dataset.i,1); save(); renderSlip(); renderTips(); });
 $("#stake").addEventListener("input", calc); $("#tax").addEventListener("input", calc);
 $("#addManual").addEventListener("click", ()=>{
   const v = parseFloat($("#manualOdd").value);
@@ -1184,5 +1354,23 @@ $("#motm").addEventListener("click", e => { const b=e.target.closest("[data-code
 renderTips(); renderSlip(); renderResults();
 </script>
 
+<script>
+// Makala: mpya kwanza. Kila makala ina ukurasa wake: <slug>.html
+const MAKALA = [
+  {"title": "Jinsi ya kusoma odds bila kuchanganyikiwa", "cat": "Mwongozo wa mwanzo", "img": "images/makala/jinsi-ya-kusoma-odds.webp", "date": "2026-10-01", "mins": 7, "excerpt": "Desimali, sehemu au za Kimarekani, kila aina ya odds inakuambia mambo mawili: kiasi unachoweza kushinda na jinsi kampuni inavyoona uwezekano wa matokeo. Hivi ndivyo unavyoweza kuzisoma zote kwa sekunde chache.", "slug": "makala-jinsi-ya-kusoma-odds"},
+  {"title": "Usimamizi wa bajeti ya kubeti: kanuni inayokuweka mchezoni", "cat": "Pesa", "img": "images/makala/usimamizi-wa-bajeti.webp", "date": "2026-09-24", "mins": 7, "excerpt": "Hata watabiri wazuri hupoteza mfululizo wa madau. Bajeti maalum ya kubeti, madau madogo yanayolingana na mipaka michache rahisi ndiyo njia ya kuvuka vipindi hivyo na kuendelea kubeti kwa akili tulivu.", "slug": "makala-usimamizi-wa-bajeti-ya-kubeti"},
+  {"title": "Kwa nini mikeka mirefu mara nyingi huchanika", "cat": "Mbinu", "img": "images/makala/mikeka-mirefu.webp", "date": "2026-09-15", "mins": 7, "excerpt": "Kila mechi unayoongeza inazidisha odds, lakini pia inazidisha hatari na faida ya kampuni. Hizi ndizo hesabu nyuma ya mikeka mirefu, na jinsi ya kujenga mikeka mifupi inayokupa nafasi halisi.", "slug": "makala-kwa-nini-mikeka-mirefu-huchanika"},
+  {"title": "Over/Under ya magoli imeelezwa: mwongozo kamili", "cat": "Masoko", "img": "images/makala/over-under-ya-magoli.webp", "date": "2026-09-05", "mins": 7, "excerpt": "Huhitaji kuchagua mshindi. Over/Under inakuuliza swali moja tu: mechi itakuwa na magoli mengi au machache? Huu ni mwongozo kamili wa mistari yote, masoko ya kipindi na ya timu moja, na mambo ya kuangalia kabla ya kubeti.", "slug": "makala-over-under-ya-magoli"}
+];
+/* ===== MAKALA: kadi ===== */
+(function(){
+  const box=document.getElementById("arts"); if(!box||typeof MAKALA==="undefined"||!MAKALA.length) return;
+  const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  box.innerHTML=MAKALA.map(a=>`<a class="art" href="${e(a.slug)}.html">
+    <img class="a-img" src="${e(a.img)}" alt="${e(a.title)}" loading="lazy" width="1200" height="670">
+    <span class="a-txt"><span class="a-cat">${e(a.cat)}</span><h3>${e(a.title)}</h3><p>${e(a.excerpt)}</p><span class="a-more">Soma makala · dakika ${a.mins}</span></span>
+  </a>`).join("");
+})();
+</script>
 </body>
 </html>
