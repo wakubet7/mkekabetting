@@ -142,7 +142,7 @@ section{padding-block:34px}
 .seg button[aria-pressed="true"]{background:var(--pitch);color:var(--pitch-ink)}
 select,input[type=number],input[type=text]{font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:.55em .7em}
 .tips{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.tip{display:grid;grid-template-columns:64px minmax(0,1fr) 150px 74px 92px 44px;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tip{display:grid;grid-template-columns:64px minmax(0,1fr) 150px 92px 74px 44px;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 .tip:last-child{border-bottom:0}
 .tip .time{font-weight:700}
 .tip .league{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
@@ -158,7 +158,11 @@ select,input[type=number],input[type=text]{font:inherit;color:var(--fg);backgrou
 .add{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
 .add[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 @media (max-width:760px){
-  .tip{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"t m add" "t p p" "t c o";row-gap:6px}
+  .tip{grid-template-columns:46px minmax(0,1fr) auto auto;grid-template-areas:"t m m add" "t p c o";row-gap:6px;column-gap:8px;padding:12px 14px}
+  .tip .pick{line-height:1.25}
+  .tip .pick b{display:inline;margin-right:5px}
+  .tip .pick span{display:inline-block}
+  .tip .conf{font-size:.62rem;padding:.25em .45em;align-self:center}.tip .odd{align-self:center}
   .tip .time{grid-area:t;align-self:start}
   .tip .mwrap{grid-area:m}.tip .pick{grid-area:p}.tip .conf{grid-area:c;justify-self:start}.tip .odd{grid-area:o}.tip .add{grid-area:add}
 }
@@ -1299,7 +1303,7 @@ function renderTips(){
     return `<div class="tip">
       <div class="time num">${t.time}</div>
       <div class="mwrap"><div class="league">${ccOf(t.league)}${t.league}</div><div class="match">${t.home} – ${t.away}</div></div>
-      <div class="pick"><b>${t.pick}</b><span>${t.market}</span></div>
+      <div class="pick"><b>${t.pick.length<=10?t.pick.replace(/ /g,"\u00a0"):t.pick}</b><span>${t.market}</span></div>
       <span class="conf ${t.conf}">${confLabel[t.conf]}</span>
       <div class="odd num">${t.odd.toFixed(2)}</div>
       <button class="add" data-id="${t.id}" aria-pressed="${on}" aria-label="${on?'Ondoa':'Ongeza'} ${t.home} – ${t.away} kwenye mkeka">${on?'✓':'+'}</button>
