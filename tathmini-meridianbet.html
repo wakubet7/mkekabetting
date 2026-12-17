@@ -2,6 +2,21 @@
 <html lang="sw">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZFD0PPRS"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-9QZFD0PPRS');
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(a&&/sponsored/.test(a.rel||'')){var h='';try{h=new URL(a.href).hostname.replace(/^www\./,'')}catch(x){}
+    var P={'reffpa.com':'1xBet','bw-prm.com':'Betwinner','track.africabetpartners.com':'Gal Sport','a.meridianbet.co.tz':'Meridianbet','pmbet.co.tz':'PMBet'};var n=P[h]||(/betway/.test(h)?'Betway':h);
+    gtag('event','affiliate_click',{partner:n,link_text:(a.textContent||'').trim().slice(0,60),page:location.pathname});return;}
+  if(a&&/whatsapp\.com|instagram\.com/.test(a.href)){gtag('event','social_click',{network:/whatsapp/.test(a.href)?'whatsapp':'instagram',page:location.pathname});return;}
+  var b=e.target.closest&&e.target.closest('[data-code],#cbCopy');
+  if(b){gtag('event','copy_code',{code:b.getAttribute('data-code')||(document.getElementById('cbCode')||{}).textContent||'',page:location.pathname});}
+},true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
