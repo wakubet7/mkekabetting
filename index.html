@@ -859,18 +859,17 @@ const LOGOS = {"pmbet": "data:image/webp;base64,UklGRqwIAABXRUJQVlA4IKAIAABQOwCd
 /* ===== DATA: badilisha hapa ===== */
 // day: 0 = leo, 1 = kesho. conf: hi | md | lo
 const TIPS = [
-  {id:1, day:0, time:"23:00", league:"EFL Cup", home:"Fleetwood", away:"Everton", market:"1X2", pick:"2 (Everton ashinde)", odd:1.27, conf:"hi"},
-  {id:2, day:0, time:"23:00", league:"Copa del Rey", home:"Granada", away:"Athletic Bilbao", market:"Over/Under", pick:"Over 1.5", odd:1.25, conf:"hi"},
-  {id:3, day:0, time:"23:00", league:"Copa del Rey", home:"Real Avila", away:"Real Madrid", market:"Over/Under", pick:"1st Half Over 1.5", odd:1.52, conf:"md"},
-  {id:4, day:0, time:"23:00", league:"Conference League", home:"Ajax", away:"Getafe", market:"1X2", pick:"1 (Ajax ashinde)", odd:1.45, conf:"md"},
-  {id:5, day:0, time:"23:00", league:"Conference League", home:"Atalanta", away:"Mjallby", market:"1X2", pick:"1 (Atalanta ashinde)", odd:1.20, conf:"hi"},
-  {id:6, day:0, time:"23:00", league:"Conference League", home:"Crvena Zvezda", away:"Trabzonspor", market:"Over/Under", pick:"Trabzonspor Over 0.5", odd:1.31, conf:"hi"},
-  {id:7, day:0, time:"23:00", league:"Conference League", home:"Monaco", away:"Lincoln", market:"Over/Under", pick:"1st Half Over 1.5", odd:1.60, conf:"md"},
-  {id:8, day:0, time:"23:00", league:"Conference League", home:"Panathinaikos", away:"Brighton", market:"Over/Under", pick:"Over 1.5", odd:1.26, conf:"hi"},
-  {id:9, day:0, time:"23:00", league:"Conference League", home:"Braga", away:"Egnatia", market:"Over/Under", pick:"Egnatia Over 0.5", odd:2.05, conf:"md"},
-  {id:10,day:0, time:"23:00", league:"Conference League", home:"Kauno Zalgiris", away:"Freiburg", market:"1X2", pick:"2 (Freiburg ashinde)", odd:1.20, conf:"hi"},
-  {id:11,day:0, time:"23:00", league:"Conference League", home:"Gent", away:"Brann", market:"Double Chance", pick:"12", odd:1.23, conf:"hi"},
-  {id:12,day:0, time:"23:00", league:"Conference League", home:"Twente", away:"Kairat Almaty", market:"Over/Under", pick:"Over 2.5", odd:1.32, conf:"md"},
+  {id:1, day:0, time:"23:00", league:"Championship", home:"West Brom", away:"Sheffield", market:"Double Chance", pick:"1X", odd:1.29, conf:"hi"},
+  {id:2, day:0, time:"22:30", league:"Bundesliga", home:"Bayern Munich", away:"Werder Bremen", market:"Over/Under", pick:"Over 2.5", odd:1.27, conf:"hi"},
+  {id:3, day:0, time:"20:30", league:"Serie A", home:"Frosinone", away:"Lazio", market:"Double Chance", pick:"X2", odd:1.35, conf:"md"},
+  {id:4, day:0, time:"22:45", league:"Serie A", home:"Lecce", away:"Inter Milan", market:"Over/Under", pick:"Inter Milan Over 1.5", odd:1.33, conf:"md"},
+  {id:5, day:0, time:"19:00", league:"CAF Champions League", home:"Pyramids", away:"Al Hilal", market:"1X2", pick:"1 (Pyramids ashinde)", odd:1.27, conf:"hi"},
+  {id:6, day:0, time:"22:00", league:"CAF Champions League", home:"Esperance Tunis", away:"Petro Atletico", market:"Double Chance", pick:"12", odd:1.22, conf:"hi"},
+  {id:7, day:0, time:"22:00", league:"CAF Confederation Cup", home:"CR Belouizdad", away:"Maniema", market:"Over/Under", pick:"Over 1.5", odd:1.33, conf:"md"},
+  {id:8, day:0, time:"20:00", league:"Super Lig", home:"Amedspor", away:"Goztepe", market:"Double Chance", pick:"1X", odd:1.36, conf:"md"},
+  {id:9, day:0, time:"20:00", league:"Super Lig", home:"Kasimpasa", away:"Fenerbahce", market:"Over/Under", pick:"Fenerbahce Over 1.5", odd:1.43, conf:"md"},
+  {id:10,day:0, time:"22:00", league:"Eredivisie", home:"Telstar", away:"Willem II", market:"Double Chance", pick:"12", odd:1.25, conf:"hi"},
+  {id:11,day:0, time:"22:45", league:"Jupiler Pro League", home:"Antwerp", away:"Leuven", market:"Over/Under", pick:"Over 1.5", odd:1.21, conf:"hi"},
 ];
 // Kampuni: name, logo (kutoka LOGOS), promo (acha "" kama hakuna), offer = ofa kubwa, offerNote = masharti mafupi
 // Ofa zimekusanywa Oktoba 2026 kutoka vyanzo vya umma; zihakiki mara kwa mara.
@@ -908,7 +907,7 @@ const BOOKS = [
 ];
 // TAREHE YA MKEKA: badilisha hii kila unapoweka mikeka mipya (YYYY-MM-DD).
 // Tarehe kwenye hero na kwenye kadi za code haibadiliki yenyewe.
-const MKEKA_DATE = "2026-12-17";
+const MKEKA_DATE = "2026-12-18";
 // Code za mkeka. Kadi inaweza kuwa na date:"YYYY-MM-DD" yake (bila hivyo inatumia MKEKA_DATE). Ya kwanza ndiyo "Mkeka wa Siku" kwenye tiketi ya juu.
 // book lazima ilingane na jina kwenye BOOKS (ili kiungo na rangi vipatikane)
 // Kampuni Bora kwa Sasa: chagua kampuni (jina sawa na BOOKS) na sababu
@@ -920,16 +919,28 @@ const MONTH_PICK = {book:"Meridianbet", month:"Oktoba 2026",
 // n na odds (hiari): idadi ya mechi na jumla ya odds kama mechi hazipo kwenye TIPS
 // tips (hiari): mechi za mkeka zilizoandikwa moja kwa moja (time, home, away, pick, odd) badala ya ids
 const CODES = [
-  {title:"Mkeka wa Siku", book:"Meridianbet", code:"629864", ids:[], tips:[
-    {time:"23:00", home:"Panathinaikos", away:"Brighton", pick:"2 (Brighton ashinde)", odd:1.85},
-    {time:"23:00", home:"KAA Gent", away:"Brann", pick:"1 (Gent ashinde)", odd:1.75},
-    {time:"23:00", home:"Midtjylland", away:"HNK Hajduk Split", pick:"1 (Midtjylland ashinde)", odd:1.53},
+  {title:"Mkeka wa Siku", book:"Meridianbet", code:"1744324", ids:[], tips:[
+    {time:"20:00", home:"Stade Reims", away:"FC Rouen", pick:"GG", odd:1.84},
+    {time:"20:30", home:"Frosinone", away:"Lazio", pick:"2 (Lazio ashinde)", odd:2.10},
+    {time:"20:30", home:"FC Nurnberg", away:"VfL Osnabruck", pick:"1 (Nurnberg ashinde)", odd:1.80},
   ]},
   {title:"Odds Kubwa", date:"2026-11-22", book:"1xBet", code:"BPJC3", ids:[], n:10, odds:129.18},
   {title:"Mkeka wa Ushindi", date:"2026-11-22", book:"Betway", code:"BW8443422C", ids:[], n:3, odds:4.1},
 ];
 // Matokeo ya nyuma: d = tarehe (YYYY-MM-DD), won: 1 = imeingia, 0 = umechanika
 const RESULTS = [
+  {d:"2026-12-17",league:"EFL Cup",match:"Fleetwood – Everton",market:"1X2",pick:"2",odd:1.27,score:"0–4",won:1},
+  {d:"2026-12-17",league:"Copa del Rey",match:"Granada – Athletic Bilbao",market:"Over/Under",pick:"Over 1.5",odd:1.25,score:"0–6",won:1},
+  {d:"2026-12-17",league:"Copa del Rey",match:"Real Avila – Real Madrid",market:"Over/Under",pick:"1st Half Over 1.5",odd:1.52,score:"1–3",won:0},
+  {d:"2026-12-17",league:"Conference League",match:"Ajax – Getafe",market:"1X2",pick:"1",odd:1.45,score:"1–2",won:0},
+  {d:"2026-12-17",league:"Conference League",match:"Atalanta – Mjallby",market:"1X2",pick:"1",odd:1.2,score:"4–0",won:1},
+  {d:"2026-12-17",league:"Conference League",match:"Crvena Zvezda – Trabzonspor",market:"Over/Under",pick:"Trabzonspor Over 0.5",odd:1.31,score:"2–1",won:1},
+  {d:"2026-12-17",league:"Conference League",match:"Monaco – Lincoln",market:"Over/Under",pick:"1st Half Over 1.5",odd:1.6,score:"6–0",won:1},
+  {d:"2026-12-17",league:"Conference League",match:"Panathinaikos – Brighton",market:"Over/Under",pick:"Over 1.5",odd:1.26,score:"1–1",won:1},
+  {d:"2026-12-17",league:"Conference League",match:"Braga – Egnatia",market:"Over/Under",pick:"Egnatia Over 0.5",odd:2.05,score:"4–2",won:1},
+  {d:"2026-12-17",league:"Conference League",match:"Kauno Zalgiris – Freiburg",market:"1X2",pick:"2",odd:1.2,score:"0–3",won:1},
+  {d:"2026-12-17",league:"Conference League",match:"Gent – Brann",market:"Double Chance",pick:"12",odd:1.23,score:"2–0",won:1},
+  {d:"2026-12-17",league:"Conference League",match:"Twente – Kairat Almaty",market:"Over/Under",pick:"Over 2.5",odd:1.32,score:"1–0",won:0},
   {d:"2026-12-16",league:"EFL Cup",match:"Crystal Palace – Sunderland",market:"Over/Under",pick:"Over 1.5",odd:1.32,score:"1–0",won:0},
   {d:"2026-12-16",league:"EFL Cup",match:"Liverpool – Bournemouth",market:"Double Chance",pick:"12",odd:1.24,score:"4–2",won:1},
   {d:"2026-12-16",league:"Coppa Italia",match:"Napoli – Fiorentina",market:"Double Chance",pick:"12",odd:1.23,score:"1–1",won:0},
@@ -1348,7 +1359,7 @@ $("#pastHead").hidden = !PAST_SLIPS.length; $("#pastSlips").hidden = !PAST_SLIPS
 // Leagues
 [...new Set(TIPS.map(t=>t.league))].forEach(l => { const o=document.createElement("option"); o.value=l; o.textContent=l; $("#leagueSel").appendChild(o); });
 
-const CC = {"Premier League":"ENG","Championship":"ENG","La Liga":"ESP","La Liga 2":"ESP","Copa del Rey":"ESP","Serie A":"ITA","Coppa Italia":"ITA","Bundesliga":"GER","DFB Pokal":"GER","Ligue 1":"FRA","Ligue 2":"FRA","Eredivisie":"NED","Liga Portugal":"POR","Liga Portugal 2":"POR","Super Lig":"TUR","Saudi Pro League":"KSA","Efbet League":"BUL","Vtora Liga":"BUL","Superliga":"DEN","Eliteserien":"NOR","Allsvenskan":"SWE","Premiership":"SCO","NBC Premier League":"TZA","Egypt Premier League":"EGY","Egypt Cup":"EGY","Algeria Ligue 1":"ALG","Algeria Ligue 2":"ALG","Botola Pro 1":"MAR","Champions League":"UCL","Europa League":"UEL","Conference League":"UECL","CAF Champions League":"CAF","CAF Confederation Cup":"CAF","UEFA Nations League":"UNL","Africa Cup of Nations":"AFCON","Jordan Cup":"JOR","Liga Leumit":"ISR","Romania Liga 2":"ROU","Cameroon Elite 1":"CMR","Copa Venezuela":"VEN","Slovenian Cup":"SVN"};
+const CC = {"Premier League":"ENG","Championship":"ENG","La Liga":"ESP","La Liga 2":"ESP","Copa del Rey":"ESP","Serie A":"ITA","Coppa Italia":"ITA","Bundesliga":"GER","DFB Pokal":"GER","Ligue 1":"FRA","Ligue 2":"FRA","Eredivisie":"NED","Liga Portugal":"POR","Liga Portugal 2":"POR","Super Lig":"TUR","Jupiler Pro League":"BEL","Saudi Pro League":"KSA","Efbet League":"BUL","Vtora Liga":"BUL","Superliga":"DEN","Eliteserien":"NOR","Allsvenskan":"SWE","Premiership":"SCO","NBC Premier League":"TZA","Egypt Premier League":"EGY","Egypt Cup":"EGY","Algeria Ligue 1":"ALG","Algeria Ligue 2":"ALG","Botola Pro 1":"MAR","Champions League":"UCL","Europa League":"UEL","Conference League":"UECL","CAF Champions League":"CAF","CAF Confederation Cup":"CAF","UEFA Nations League":"UNL","Africa Cup of Nations":"AFCON","Jordan Cup":"JOR","Liga Leumit":"ISR","Romania Liga 2":"ROU","Cameroon Elite 1":"CMR","Copa Venezuela":"VEN","Slovenian Cup":"SVN"};
 const ccOf = l => CC[l] ? `<span class="cc">${CC[l]}</span>` : "";
 // Ofa ya PMBet chini ya kikokotoo
 (function(){
