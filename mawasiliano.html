@@ -429,7 +429,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
         </div>
       </div>
       <div class="contact-grid">
-        <form class="cform" id="contactForm" action="mawasiliano.php" method="post" novalidate>
+        <form class="cform" id="contactForm" action="https://formsubmit.co/ajax/info@mkekabetting.com" method="post" novalidate>
           <div class="row">
             <div class="field"><label for="cName">Jina lako</label><input id="cName" name="jina" type="text" autocomplete="name" maxlength="80" required></div>
             <div class="field"><label for="cEmail">Barua pepe</label><input id="cEmail" name="email" type="email" autocomplete="email" maxlength="120" required></div>
@@ -446,8 +446,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
               </select></div>
           </div>
           <div class="field"><label for="cMsg">Ujumbe</label><textarea id="cMsg" name="ujumbe" maxlength="3000" required></textarea></div>
-          <div class="hp" aria-hidden="true"><label for="cWeb">Usijaze sehemu hii</label><input id="cWeb" name="tovuti" type="text" tabindex="-1" autocomplete="off"></div>
-          <input type="hidden" name="t" id="cT" value="">
+          <div class="hp" aria-hidden="true"><label for="cWeb">Usijaze sehemu hii</label><input id="cWeb" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="_subject" value="Ujumbe mpya kutoka mkekabetting.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
           <label class="consent"><input type="checkbox" name="umri" value="1" required> Nina umri wa miaka 18 au zaidi.</label>
           <div class="form-msg" id="formMsg" role="status" hidden></div>
           <button class="btn btn-gold send" type="submit" id="cSend">Tuma ujumbe</button>
@@ -456,7 +458,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
           <div class="aside-card">
             <h3>Barua pepe</h3>
             <p>Unaweza pia kutuandikia moja kwa moja:</p>
-            <a class="mail" href="mailto:admin@mkekabetting.com">admin@mkekabetting.com</a>
+            <a class="mail" href="mailto:info@mkekabetting.com">info@mkekabetting.com</a>
           </div>
           <div class="aside-card">
             <h3>Kumbuka</h3>
@@ -502,14 +504,13 @@ $("#themeBtn").addEventListener("click", ()=>{
 });
 $("#menuBtn").addEventListener("click", ()=>{ const m=$("#menu"); const o=m.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", o); });
 
-// Fomu ya mawasiliano: inatuma kwa mawasiliano.php -> admin@mkekabetting.com
+// Fomu ya mawasiliano: inatuma kupitia FormSubmit (formsubmit.co) -> info@mkekabetting.com
 (function(){
   const f = $("#contactForm"), msg = $("#formMsg"), btn = $("#cSend");
-  $("#cT").value = Math.floor(Date.now()/1000);
   const show = (text, ok) => { msg.textContent = text; msg.className = "form-msg " + (ok ? "ok" : "err"); msg.hidden = false; };
   const q = new URLSearchParams(location.search);
   if (q.get("imetumwa") === "1") show("Asante! Ujumbe wako umetumwa. Tutakujibu hivi karibuni.", true);
-  if (q.get("imetumwa") === "0") show("Samahani, ujumbe haukutumwa. Jaribu tena au tuandikie admin@mkekabetting.com.", false);
+  if (q.get("imetumwa") === "0") show("Samahani, ujumbe haukutumwa. Jaribu tena au tuandikie info@mkekabetting.com.", false);
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const d = new FormData(f);
@@ -520,12 +521,14 @@ $("#menuBtn").addEventListener("click", ()=>{ const m=$("#menu"); const o=m.clas
     if (!d.get("umri")) return show("Tafadhali thibitisha kuwa una miaka 18 au zaidi.", false);
     btn.disabled = true; btn.textContent = "Inatuma…";
     try {
+      if (d.get("_honey")) { f.reset(); show("Asante! Ujumbe wako umetumwa. Tutakujibu hivi karibuni.", true); btn.disabled = false; btn.textContent = "Tuma ujumbe"; return; }
+      d.set("umri", "Ndiyo, 18+");
       const r = await fetch(f.action, { method:"POST", body:d, headers:{ "Accept":"application/json" } });
       const j = await r.json().catch(()=>({}));
-      if (r.ok && j.ok) { f.reset(); $("#cT").value = Math.floor(Date.now()/1000); show("Asante! Ujumbe wako umetumwa. Tutakujibu hivi karibuni.", true); }
-      else show(j.error || "Samahani, ujumbe haukutumwa. Jaribu tena au tuandikie admin@mkekabetting.com.", false);
+      if (r.ok && String(j.success) === "true") { f.reset(); show("Asante! Ujumbe wako umetumwa. Tutakujibu hivi karibuni.", true); }
+      else show("Samahani, ujumbe haukutumwa. Jaribu tena au tuandikie info@mkekabetting.com.", false);
     } catch(err) {
-      show("Hakuna mtandao au seva haipatikani. Jaribu tena au tuandikie admin@mkekabetting.com.", false);
+      show("Hakuna mtandao au seva haipatikani. Jaribu tena au tuandikie info@mkekabetting.com.", false);
     }
     btn.disabled = false; btn.textContent = "Tuma ujumbe";
   });

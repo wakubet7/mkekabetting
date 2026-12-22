@@ -7,8 +7,8 @@
 declare(strict_types=1);
 date_default_timezone_set('Africa/Dar_es_Salaam');
 
-$TO      = 'admin@mkekabetting.com';
-$FROM    = 'admin@mkekabetting.com';   // lazima iwe barua pepe ya domain hii (Hostinger)
+$TO      = 'info@mkekabetting.com';
+$FROM    = 'info@mkekabetting.com';   // lazima iwe barua pepe ya domain hii (Hostinger)
 $SITE    = 'Mkeka Betting';
 $BACK    = 'mawasiliano.html';
 
@@ -78,6 +78,6 @@ $headers .= "Content-Transfer-Encoding: 8bit\r\n";
 $sent = mail($TO, mb_encode_mimeheader($subject, 'UTF-8'), $body, $headers, '-f' . $FROM);
 
 if (!$sent) {
-    finish(false, 'Samahani, ujumbe haukutumwa. Jaribu tena au tuandikie admin@mkekabetting.com.');
+    finish(false, 'Samahani, ujumbe haukutumwa. Jaribu tena au tuandikie info@mkekabetting.com.');
 }
 finish(true);
