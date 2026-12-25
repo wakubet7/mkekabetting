@@ -859,18 +859,18 @@ const LOGOS = {"pmbet": "data:image/webp;base64,UklGRqwIAABXRUJQVlA4IKAIAABQOwCd
 /* ===== DATA: badilisha hapa ===== */
 // day: 0 = leo, 1 = kesho. conf: hi | md | lo
 const TIPS = [
-  {id:1, day:0, time:"18:00", league:"Egypt Premier League", home:"Al Ittihad", away:"ZED", market:"Over/Under", pick:"Over 1.5", odd:1.51, conf:"md"},
-  {id:2, day:0, time:"21:00", league:"Egypt Premier League", home:"Ceramica", away:"Al Ahly", market:"Over/Under", pick:"Over 1.5", odd:1.30, conf:"hi"},
-  {id:3, day:0, time:"21:00", league:"Egypt Premier League", home:"Petrojet", away:"Modern Sport", market:"Double Chance", pick:"X2", odd:1.35, conf:"md"},
-  {id:4, day:0, time:"21:00", league:"Botola Pro 1", home:"Raja Casablanca", away:"Wydad", market:"Double Chance", pick:"X2", odd:1.36, conf:"md"},
-  {id:5, day:0, time:"20:30", league:"NBC Premier League", home:"Dodoma Jiji", away:"Young Africans", market:"Over/Under", pick:"Over 2.5", odd:1.63, conf:"md"},
-  {id:6, day:0, time:"13:00", league:"I Liqa", home:"Baku Sporting", away:"Gancabasar", market:"1X2", pick:"2 (Gancabasar ashinde)", odd:1.42, conf:"md"},
-  {id:7, day:0, time:"13:00", league:"I Liqa", home:"Karvan", away:"Sabail", market:"Double Chance", pick:"1X", odd:1.34, conf:"md"},
-  {id:8, day:0, time:"13:00", league:"Turkish Cup", home:"Gaziantep", away:"Balikesirspor", market:"Over/Under", pick:"Over 2.5", odd:1.29, conf:"hi"},
-  {id:9, day:0, time:"15:00", league:"Turkish Cup", home:"Keciorengucu", away:"Kocaelispor", market:"Double Chance", pick:"12", odd:1.22, conf:"hi"},
-  {id:10,day:0, time:"17:00", league:"Turkish Cup", home:"Goztepe", away:"Corum", market:"Over/Under", pick:"Over 2.5", odd:1.47, conf:"md"},
-  {id:11,day:0, time:"19:00", league:"Turkish Cup", home:"Trabzonspor", away:"Sebat Spor Kulubu", market:"Over/Under", pick:"Trabzonspor Over 2.5", odd:1.26, conf:"hi"},
-  {id:12,day:0, time:"20:30", league:"Turkish Cup", home:"Besiktas", away:"Eskisehirspor", market:"Over/Under", pick:"Over 4.5", odd:1.71, conf:"md"},
+  {id:1, day:0, time:"20:00", league:"Algeria Ligue 1", home:"USM Alger", away:"MC Alger", market:"Double Chance", pick:"1X", odd:1.38, conf:"md"},
+  {id:2, day:0, time:"19:00", league:"Botola Pro 1", home:"Kawkab Marrakech", away:"FUS Rabat", market:"Double Chance", pick:"1X", odd:1.39, conf:"md"},
+  {id:3, day:0, time:"13:00", league:"I Liqa", home:"Zaqatala", away:"Sahdag Kusar", market:"Over/Under", pick:"Over 2.5", odd:1.52, conf:"md"},
+  {id:4, day:0, time:"16:00", league:"Tunisia Ligue Pro 1", home:"CA Bizertin", away:"PS Sakiet", market:"Double Chance", pick:"1X", odd:1.28, conf:"hi"},
+  {id:5, day:0, time:"16:00", league:"Tunisia Ligue Pro 1", home:"Stade Tunisien", away:"JS Omrane", market:"Double Chance", pick:"1X", odd:1.28, conf:"hi"},
+  {id:6, day:0, time:"14:00", league:"Iraq Stars League", home:"Al Shorta", away:"Al Quwa Al Jawiya", market:"Over/Under", pick:"Over 1.5", odd:1.31, conf:"hi"},
+  {id:7, day:0, time:"15:30", league:"Iraq Stars League", home:"Ghaz Al Shamal", away:"Al Naft", market:"Double Chance", pick:"X2", odd:1.33, conf:"md"},
+  {id:8, day:0, time:"16:30", league:"Iraq Stars League", home:"Al Zawraa", away:"Al Karma", market:"Over/Under", pick:"Over 1.5", odd:1.42, conf:"md"},
+  {id:9, day:0, time:"18:00", league:"Iraq Stars League", home:"Al Minaa", away:"Al Golan", market:"Double Chance", pick:"1X", odd:1.26, conf:"hi"},
+  {id:10,day:0, time:"17:00", league:"Jordan Premier League", home:"Al Ramtha", away:"Al Wehdat", market:"Double Chance", pick:"1X", odd:1.56, conf:"md"},
+  {id:11,day:0, time:"15:45", league:"Sultan Cup", home:"Al Shabab", away:"Majees SC", market:"1X2", pick:"1 (Al Shabab ashinde)", odd:1.29, conf:"hi"},
+  {id:12,day:0, time:"18:45", league:"Sultan Cup", home:"Al Nasr", away:"Fanja SC", market:"Double Chance", pick:"12", odd:1.31, conf:"hi"},
 ];
 // Kampuni: name, logo (kutoka LOGOS), promo (acha "" kama hakuna), offer = ofa kubwa, offerNote = masharti mafupi
 // Ofa zimekusanywa Oktoba 2026 kutoka vyanzo vya umma; zihakiki mara kwa mara.
@@ -908,7 +908,7 @@ const BOOKS = [
 ];
 // TAREHE YA MKEKA: badilisha hii kila unapoweka mikeka mipya (YYYY-MM-DD).
 // Tarehe kwenye hero na kwenye kadi za code haibadiliki yenyewe.
-const MKEKA_DATE = "2026-12-24";
+const MKEKA_DATE = "2026-12-25";
 // Code za mkeka. Kadi inaweza kuwa na date:"YYYY-MM-DD" yake (bila hivyo inatumia MKEKA_DATE). Ya kwanza ndiyo "Mkeka wa Siku" kwenye tiketi ya juu.
 // book lazima ilingane na jina kwenye BOOKS (ili kiungo na rangi vipatikane)
 // Kampuni Bora kwa Sasa: chagua kampuni (jina sawa na BOOKS) na sababu
@@ -920,16 +920,28 @@ const MONTH_PICK = {book:"Meridianbet", month:"Oktoba 2026",
 // n na odds (hiari): idadi ya mechi na jumla ya odds kama mechi hazipo kwenye TIPS
 // tips (hiari): mechi za mkeka zilizoandikwa moja kwa moja (time, home, away, pick, odd) badala ya ids
 const CODES = [
-  {title:"Mkeka wa Siku", book:"Meridianbet", code:"1069896", ids:[], tips:[
-    {time:"15:00", home:"Keciorengucu", away:"Kocaelispor", pick:"2 (Kocaelispor ashinde)", odd:1.72},
-    {time:"18:00", home:"Al Ittihad", away:"ZED", pick:"GG", odd:2.19},
-    {time:"21:00", home:"Ceramica", away:"Al Ahly", pick:"2 (Al Ahly ashinde)", odd:1.91},
+  {title:"Mkeka wa Siku", book:"Meridianbet", code:"1076298", ids:[], tips:[
+    {time:"16:00", home:"CA Bizertin", away:"PS Sakiet", pick:"GG", odd:2.55},
+    {time:"16:00", home:"Stade Tunisien", away:"JS Omrane", pick:"1 (Stade Tunisien ashinde)", odd:1.46},
+    {time:"18:00", home:"Manama Club", away:"Al Najma", pick:"Under 3.5", odd:1.50},
   ]},
   {title:"Odds Kubwa", date:"2026-11-22", book:"1xBet", code:"BPJC3", ids:[], n:10, odds:129.18},
   {title:"Mkeka wa Ushindi", date:"2026-11-22", book:"Betway", code:"BW8443422C", ids:[], n:3, odds:4.1},
 ];
 // Matokeo ya nyuma: d = tarehe (YYYY-MM-DD), won: 1 = imeingia, 0 = umechanika
 const RESULTS = [
+  {d:"2026-12-24",league:"Egypt Premier League",match:"Al Ittihad – ZED",market:"Over/Under",pick:"Over 1.5",odd:1.51,score:"2–0",won:1},
+  {d:"2026-12-24",league:"Egypt Premier League",match:"Ceramica – Al Ahly",market:"Over/Under",pick:"Over 1.5",odd:1.3,score:"2–2",won:1},
+  {d:"2026-12-24",league:"Egypt Premier League",match:"Petrojet – Modern Sport",market:"Double Chance",pick:"X2",odd:1.35,score:"0–1",won:1},
+  {d:"2026-12-24",league:"Botola Pro 1",match:"Raja Casablanca – Wydad",market:"Double Chance",pick:"X2",odd:1.36,score:"3–2",won:0},
+  {d:"2026-12-24",league:"NBC Premier League",match:"Dodoma Jiji – Young Africans",market:"Over/Under",pick:"Over 2.5",odd:1.63,score:"0–5",won:1},
+  {d:"2026-12-24",league:"I Liqa",match:"Baku Sporting – Gancabasar",market:"1X2",pick:"2",odd:1.42,score:"1–2",won:1},
+  {d:"2026-12-24",league:"I Liqa",match:"Karvan – Sabail",market:"Double Chance",pick:"1X",odd:1.34,score:"4–0",won:1},
+  {d:"2026-12-24",league:"Turkish Cup",match:"Gaziantep – Balikesirspor",market:"Over/Under",pick:"Over 2.5",odd:1.29,score:"5–0",won:1},
+  {d:"2026-12-24",league:"Turkish Cup",match:"Keciorengucu – Kocaelispor",market:"Double Chance",pick:"12",odd:1.22,score:"2–4",won:1},
+  {d:"2026-12-24",league:"Turkish Cup",match:"Goztepe – Corum",market:"Over/Under",pick:"Over 2.5",odd:1.47,score:"0–0",won:0},
+  {d:"2026-12-24",league:"Turkish Cup",match:"Trabzonspor – Sebat Spor Kulubu",market:"Over/Under",pick:"Trabzonspor Over 2.5",odd:1.26,score:"4–1",won:1},
+  {d:"2026-12-24",league:"Turkish Cup",match:"Besiktas – Eskisehirspor",market:"Over/Under",pick:"Over 4.5",odd:1.71,score:"5–0",won:1},
   {d:"2026-12-23",league:"Egypt Premier League",match:"Al Masry – El Gouna",market:"1X2",pick:"1",odd:1.52,score:"5–2",won:1},
   {d:"2026-12-23",league:"Egypt Premier League",match:"Smouha – Pyramids",market:"Over/Under",pick:"Over 1.5",odd:1.44,score:"0–0",won:0},
   {d:"2026-12-23",league:"Egypt Premier League",match:"Zamalek – El Gaish",market:"Double Chance",pick:"1X",odd:1.2,score:"1–0",won:1},
@@ -1419,7 +1431,7 @@ $("#pastHead").hidden = !PAST_SLIPS.length; $("#pastSlips").hidden = !PAST_SLIPS
 // Leagues
 [...new Set(TIPS.map(t=>t.league))].forEach(l => { const o=document.createElement("option"); o.value=l; o.textContent=l; $("#leagueSel").appendChild(o); });
 
-const CC = {"Premier League":"ENG","Championship":"ENG","La Liga":"ESP","La Liga 2":"ESP","Copa del Rey":"ESP","Serie A":"ITA","Coppa Italia":"ITA","Bundesliga":"GER","DFB Pokal":"GER","Ligue 1":"FRA","Ligue 2":"FRA","Eredivisie":"NED","Liga Portugal":"POR","Liga Portugal 2":"POR","Super Lig":"TUR","Turkish Cup":"TUR","Azerbaijan Premier League":"AZE","I Liqa":"AZE","Cyprus League":"CYP","Jupiler Pro League":"BEL","Saudi Pro League":"KSA","Efbet League":"BUL","Vtora Liga":"BUL","Superliga":"DEN","Eliteserien":"NOR","Allsvenskan":"SWE","Premiership":"SCO","NBC Premier League":"TZA","Egypt Premier League":"EGY","Egypt Cup":"EGY","Algeria Ligue 1":"ALG","Algeria Ligue 2":"ALG","Botola Pro 1":"MAR","Champions League":"UCL","Europa League":"UEL","Conference League":"UECL","CAF Champions League":"CAF","CAF Confederation Cup":"CAF","UEFA Nations League":"UNL","Africa Cup of Nations":"AFCON","Jordan Cup":"JOR","Liga Leumit":"ISR","Romania Liga 2":"ROU","Cameroon Elite 1":"CMR","Copa Venezuela":"VEN","Slovenian Cup":"SVN"};
+const CC = {"Premier League":"ENG","Championship":"ENG","La Liga":"ESP","La Liga 2":"ESP","Copa del Rey":"ESP","Serie A":"ITA","Coppa Italia":"ITA","Bundesliga":"GER","DFB Pokal":"GER","Ligue 1":"FRA","Ligue 2":"FRA","Eredivisie":"NED","Liga Portugal":"POR","Liga Portugal 2":"POR","Super Lig":"TUR","Turkish Cup":"TUR","Azerbaijan Premier League":"AZE","I Liqa":"AZE","Cyprus League":"CYP","Jupiler Pro League":"BEL","Saudi Pro League":"KSA","Efbet League":"BUL","Vtora Liga":"BUL","Superliga":"DEN","Eliteserien":"NOR","Allsvenskan":"SWE","Premiership":"SCO","NBC Premier League":"TZA","Egypt Premier League":"EGY","Egypt Cup":"EGY","Algeria Ligue 1":"ALG","Algeria Ligue 2":"ALG","Botola Pro 1":"MAR","Champions League":"UCL","Europa League":"UEL","Conference League":"UECL","CAF Champions League":"CAF","CAF Confederation Cup":"CAF","UEFA Nations League":"UNL","Africa Cup of Nations":"AFCON","Jordan Cup":"JOR","Jordan Premier League":"JOR","Tunisia Ligue Pro 1":"TUN","Iraq Stars League":"IRQ","Sultan Cup":"OMN","Liga Leumit":"ISR","Romania Liga 2":"ROU","Cameroon Elite 1":"CMR","Copa Venezuela":"VEN","Slovenian Cup":"SVN"};
 const ccOf = l => CC[l] ? `<span class="cc">${CC[l]}</span>` : "";
 // Ofa ya PMBet chini ya kikokotoo
 (function(){
