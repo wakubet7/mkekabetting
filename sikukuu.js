@@ -1,7 +1,8 @@
 /* Mapambo ya sikukuu – Mkeka Betting
    Krismasi: hadi 26 Des 2026 · Mwaka Mpya: 27 Des 2026 – 3 Jan 2027
    Yanajiondoa yenyewe ifikapo 4 Jan 2027 (saa za Tanzania). Faili hili linaweza kufutwa baadaye.
-   Jaribio: ongeza ?sikukuu=xmas au ?sikukuu=ny kwenye URL. */
+   Kuanzia 1 Jan 2027 (00:00): ujumbe wa Heri ya Mwaka Mpya + fataki.
+   Jaribio: ongeza ?sikukuu=xmas, ?sikukuu=ny au ?sikukuu=ny2027 kwenye URL. */
 (function () {
   "use strict";
   var TZ = "Africa/Dar_es_Salaam";
@@ -13,15 +14,16 @@
       return d.toISOString().slice(0, 10);
     }
   }
-  var force = (location.search.match(/[?&]sikukuu=(xmas|ny|off)/) || [])[1];
+  var force = (location.search.match(/[?&]sikukuu=(xmas|ny2027|ny|off)/) || [])[1];
   var d = today(), mode = null;
   if (d >= "2026-12-01" && d < "2026-12-27") mode = "xmas";
   else if (d >= "2026-12-27" && d < "2027-01-04") mode = "ny";
-  if (force) mode = force === "off" ? null : force;
+  if (force) mode = force === "off" ? null : (force === "ny2027" ? "ny" : force);
   if (!mode) return;
 
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NY_AT = Date.parse("2027-01-01T00:00:00+03:00");
+  function now() { return force === "ny2027" ? NY_AT + 1000 : Date.now(); }
 
   var css = [
     ".skk-bar{position:relative;z-index:21;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 44px 8px 14px;font:600 .92rem/1.35 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;color:#fff;overflow:hidden}",
@@ -66,8 +68,8 @@
         msg.innerHTML = "🎄 <b>Heri ya Krismasi!</b> Mkeka Betting inakutakia sikukuu njema. Furahia mechi za Boxing Day kwa kiasi 🎁";
       } else {
         var tick = function () {
-          var left = NY_AT - Date.now();
-          if (left > 0 && !force) {
+          var left = NY_AT - now();
+          if (left > 0 && force !== "ny") {
             var s = Math.floor(left / 1000), dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
             var p = function (n) { return (n < 10 ? "0" : "") + n; };
             msg.innerHTML = "🎆 <b>Mwaka Mpya 2027</b> unakaribia! Zimebaki <span class='skk-cd'><span>" + dd + "</span></span> siku <span class='skk-cd'><span>" + p(hh) + ":" + p(mm) + ":" + p(ss) + "</span></span> · Asante kwa kuwa nasi 2026 🥂";
@@ -99,8 +101,60 @@
       }
     }
 
+    /* Fataki za Mwaka Mpya: zinaanza 1 Jan 2027 saa 00:00 (hata ukurasa ukiwa wazi) */
+    var fwDone = false;
+    function fireworks(RUN) {
+      var c = document.createElement("canvas"); c.id = "skk-fw"; c.setAttribute("aria-hidden", "true");
+      c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:27";
+      document.body.appendChild(c);
+      var x = c.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function sz() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      sz(); addEventListener("resize", sz);
+      var cols = ["#FFD45C", "#E9A400", "#FF4D5E", "#3BE07A", "#5AB8FF", "#FFFFFF", "#C77DFF"];
+      var rockets = [], sparks = [], t0 = performance.now(), last = 0, raf;
+      function pick() { return cols[(Math.random() * cols.length) | 0]; }
+      function launch() { rockets.push({ x: W * (.15 + Math.random() * .7), y: H + 5, vx: (Math.random() - .5) * 1.2, vy: -(Math.sqrt(H) * .55 + Math.random() * 2), ty: H * (.12 + Math.random() * .3), c: pick() }); }
+      function burst(r) {
+        var n = 46 + ((Math.random() * 30) | 0), c2 = Math.random() < .35 ? pick() : r.c;
+        for (var i = 0; i < n; i++) { var a = i / n * 6.283, sp = 1.4 + Math.random() * 3.2; sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .5 ? r.c : c2 }); }
+      }
+      function fr(t) {
+        var el = t - t0, fade = el > RUN ? Math.max(0, 1 - (el - RUN) / 2500) : 1;
+        x.globalCompositeOperation = "destination-out"; x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(0, 0, W, H);
+        x.globalCompositeOperation = "lighter";
+        if (el < RUN && t - last > (W < 600 ? 650 : 420)) { last = t; launch(); if (Math.random() < .35) launch(); }
+        for (var i = rockets.length - 1; i >= 0; i--) {
+          var r = rockets[i]; r.x += r.vx; r.y += r.vy; r.vy += .06;
+          x.globalAlpha = fade; x.fillStyle = r.c; x.beginPath(); x.arc(r.x, r.y, 2.2, 0, 6.283); x.fill();
+          if (r.vy >= -1 || r.y <= r.ty) { burst(r); rockets.splice(i, 1); }
+        }
+        for (i = sparks.length - 1; i >= 0; i--) {
+          var p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 + .045; p.life -= .012;
+          if (p.life <= 0) { sparks.splice(i, 1); continue; }
+          x.globalAlpha = fade * p.life; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 1.8, 0, 6.283); x.fill();
+        }
+        x.globalAlpha = 1; x.globalCompositeOperation = "source-over";
+        if (fade > 0) raf = requestAnimationFrame(fr); else c.remove();
+      }
+      raf = requestAnimationFrame(fr);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) cancelAnimationFrame(raf); else if (c.isConnected) raf = requestAnimationFrame(fr);
+      });
+    }
+    if (mode === "ny" && !reduce) {
+      var wasBefore = now() < NY_AT;
+      var fwCheck = function () {
+        if (fwDone || now() < NY_AT) return;
+        fwDone = true;
+        var old = document.getElementById("skk-fx"); if (old) old.remove();
+        fireworks(wasBefore ? 60000 : 30000);
+      };
+      fwCheck();
+      if (!fwDone) var fwT = setInterval(function () { fwCheck(); if (fwDone) clearInterval(fwT); }, 1000);
+    }
+
     /* Theluji (Krismasi) au vipande vya dhahabu (Mwaka Mpya) */
-    if (reduce) return;
+    if (reduce || fwDone) return;
     var cv = document.createElement("canvas"); cv.id = "skk-fx"; cv.setAttribute("aria-hidden", "true");
     document.body.appendChild(cv);
     var ctx = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), parts = [];
