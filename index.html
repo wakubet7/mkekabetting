@@ -860,18 +860,18 @@ const LOGOS = {"pmbet": "data:image/webp;base64,UklGRqwIAABXRUJQVlA4IKAIAABQOwCd
 /* ===== DATA: badilisha hapa ===== */
 // day: 0 = leo, 1 = kesho. conf: hi | md | lo
 const TIPS = [
-  {id:1, day:0, time:"23:00", league:"Premier League", home:"Leeds", away:"Everton", market:"Over/Under", pick:"Over 1.5", odd:1.39, conf:"md"},
-  {id:2, day:0, time:"17:00", league:"Saudi Pro League", home:"Neom FC", away:"Al Ahli", market:"Over/Under", pick:"Over 1.5", odd:1.22, conf:"hi"},
-  {id:3, day:0, time:"19:30", league:"Saudi Pro League", home:"Al Nassr", away:"Al Hilal", market:"Double Chance", pick:"12", odd:1.24, conf:"hi"},
-  {id:4, day:0, time:"15:30", league:"Championship", home:"Millwall", away:"Wolves", market:"Over/Under", pick:"Over 1.5", odd:1.27, conf:"hi"},
-  {id:5, day:0, time:"18:00", league:"Championship", home:"Birmingham", away:"Portsmouth", market:"Over/Under", pick:"Over 1.5", odd:1.33, conf:"md"},
-  {id:6, day:0, time:"18:00", league:"Championship", home:"Bristol City", away:"West Ham", market:"Over/Under", pick:"Over 1.5", odd:1.29, conf:"hi"},
-  {id:7, day:0, time:"18:00", league:"Championship", home:"Middlesbrough", away:"Preston", market:"1X2", pick:"1 (Middlesbrough ashinde)", odd:1.30, conf:"hi"},
-  {id:8, day:0, time:"18:00", league:"Championship", home:"Norwich", away:"Lincoln", market:"Over/Under", pick:"Over 1.5", odd:1.24, conf:"hi"},
-  {id:9, day:0, time:"18:00", league:"Championship", home:"Southampton", away:"Cardiff", market:"Double Chance", pick:"12", odd:1.23, conf:"hi"},
-  {id:10,day:0, time:"18:00", league:"Championship", home:"Swansea", away:"Charlton", market:"Over/Under", pick:"Over 1.5", odd:1.21, conf:"hi"},
-  {id:11,day:0, time:"18:00", league:"Championship", home:"West Brom", away:"Stoke", market:"Double Chance", pick:"1X", odd:1.32, conf:"md"},
-  {id:12,day:0, time:"18:00", league:"Championship", home:"Wrexham", away:"Bolton", market:"Double Chance", pick:"1X", odd:1.24, conf:"hi"},
+  {id:1, day:0, time:"15:30", league:"Premier League", home:"Brighton", away:"Manchester United", market:"Double Chance", pick:"12", odd:1.24, conf:"hi"},
+  {id:2, day:0, time:"18:00", league:"Premier League", home:"Arsenal", away:"Ipswich", market:"Over/Under", pick:"Arsenal Over 1.5", odd:1.26, conf:"hi"},
+  {id:3, day:0, time:"18:00", league:"Premier League", home:"Brentford", away:"Crystal Palace", market:"Over/Under", pick:"Over 1.5", odd:1.20, conf:"hi"},
+  {id:4, day:0, time:"18:00", league:"Premier League", home:"Liverpool", away:"Coventry", market:"1X2", pick:"1 (Liverpool ashinde)", odd:1.25, conf:"hi"},
+  {id:5, day:0, time:"18:00", league:"Premier League", home:"Nottingham Forest", away:"Fulham", market:"Double Chance", pick:"1X", odd:1.22, conf:"hi"},
+  {id:6, day:0, time:"18:00", league:"Premier League", home:"Sunderland", away:"Hull", market:"Over/Under", pick:"Over 1.5", odd:1.52, conf:"md"},
+  {id:7, day:0, time:"20:30", league:"Premier League", home:"Bournemouth", away:"Aston Villa", market:"Double Chance", pick:"12", odd:1.29, conf:"hi"},
+  {id:8, day:0, time:"16:00", league:"La Liga", home:"Rayo Vallecano", away:"Atletico Madrid", market:"Over/Under", pick:"Over 1.5", odd:1.23, conf:"hi"},
+  {id:9, day:0, time:"23:00", league:"La Liga", home:"Espanyol", away:"Barcelona", market:"Over/Under", pick:"Over 2.5", odd:1.28, conf:"hi"},
+  {id:10,day:0, time:"23:00", league:"Liga Portugal", home:"Sporting CP", away:"Santa Clara", market:"Over/Under", pick:"Santa Clara Over 0.5", odd:1.69, conf:"md"},
+  {id:11,day:0, time:"17:00", league:"Serie A", home:"Fiorentina", away:"Lazio", market:"Double Chance", pick:"X2", odd:1.30, conf:"hi"},
+  {id:12,day:0, time:"22:45", league:"Serie A", home:"Monza", away:"AC Milan", market:"Over/Under", pick:"Over 1.5", odd:1.27, conf:"hi"},
 ];
 // Kampuni: name, logo (kutoka LOGOS), promo (acha "" kama hakuna), offer = ofa kubwa, offerNote = masharti mafupi
 // Ofa zimekusanywa Oktoba 2026 kutoka vyanzo vya umma; zihakiki mara kwa mara.
@@ -909,7 +909,7 @@ const BOOKS = [
 ];
 // TAREHE YA MKEKA: badilisha hii kila unapoweka mikeka mipya (YYYY-MM-DD).
 // Tarehe kwenye hero na kwenye kadi za code haibadiliki yenyewe.
-const MKEKA_DATE = "2027-01-01";
+const MKEKA_DATE = "2027-01-02";
 // Code za mkeka. Kadi inaweza kuwa na date:"YYYY-MM-DD" yake (bila hivyo inatumia MKEKA_DATE). Ya kwanza ndiyo "Mkeka wa Siku" kwenye tiketi ya juu.
 // book lazima ilingane na jina kwenye BOOKS (ili kiungo na rangi vipatikane)
 // Kampuni Bora kwa Sasa: chagua kampuni (jina sawa na BOOKS) na sababu
@@ -921,16 +921,28 @@ const MONTH_PICK = {book:"Meridianbet", month:"Oktoba 2026",
 // n na odds (hiari): idadi ya mechi na jumla ya odds kama mechi hazipo kwenye TIPS
 // tips (hiari): mechi za mkeka zilizoandikwa moja kwa moja (time, home, away, pick, odd) badala ya ids
 const CODES = [
-  {title:"Mkeka wa Siku", book:"Meridianbet", code:"1511563", ids:[], tips:[
-    {time:"18:00", home:"Bristol City", away:"West Ham", pick:"2 (West Ham ashinde)", odd:1.70},
-    {time:"18:00", home:"Norwich", away:"Lincoln", pick:"1 (Norwich ashinde)", odd:1.65},
-    {time:"18:00", home:"Birmingham", away:"Portsmouth", pick:"1 (Birmingham ashinde)", odd:1.80},
+  {title:"Mkeka wa Siku", book:"Meridianbet", code:"1010579", ids:[], tips:[
+    {time:"20:00", home:"Roma", away:"Frosinone", pick:"1 (Roma ashinde)", odd:1.41},
+    {time:"20:30", home:"Bournemouth", away:"Aston Villa", pick:"GG", odd:1.55},
+    {time:"22:45", home:"Monza", away:"AC Milan", pick:"2 (AC Milan ashinde)", odd:1.95},
   ]},
   {title:"Odds Kubwa", date:"2026-11-22", book:"1xBet", code:"BPJC3", ids:[], n:10, odds:129.18},
   {title:"Mkeka wa Ushindi", date:"2026-11-22", book:"Betway", code:"BW8443422C", ids:[], n:3, odds:4.1},
 ];
 // Matokeo ya nyuma: d = tarehe (YYYY-MM-DD), won: 1 = imeingia, 0 = umechanika
 const RESULTS = [
+  {d:"2027-01-01",league:"Premier League",match:"Leeds – Everton",market:"Over/Under",pick:"Over 1.5",odd:1.39,score:"3–1",won:1},
+  {d:"2027-01-01",league:"Saudi Pro League",match:"Neom FC – Al Ahli",market:"Over/Under",pick:"Over 1.5",odd:1.22,score:"2–2",won:1},
+  {d:"2027-01-01",league:"Saudi Pro League",match:"Al Nassr – Al Hilal",market:"Double Chance",pick:"12",odd:1.24,score:"0–1",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Millwall – Wolves",market:"Over/Under",pick:"Over 1.5",odd:1.27,score:"2–0",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Birmingham – Portsmouth",market:"Over/Under",pick:"Over 1.5",odd:1.33,score:"2–1",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Bristol City – West Ham",market:"Over/Under",pick:"Over 1.5",odd:1.29,score:"1–2",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Middlesbrough – Preston",market:"1X2",pick:"1",odd:1.3,score:"7–1",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Norwich – Lincoln",market:"Over/Under",pick:"Over 1.5",odd:1.24,score:"3–0",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Southampton – Cardiff",market:"Double Chance",pick:"12",odd:1.23,score:"2–1",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Swansea – Charlton",market:"Over/Under",pick:"Over 1.5",odd:1.21,score:"3–1",won:1},
+  {d:"2027-01-01",league:"Championship",match:"West Brom – Stoke",market:"Double Chance",pick:"1X",odd:1.32,score:"1–0",won:1},
+  {d:"2027-01-01",league:"Championship",match:"Wrexham – Bolton",market:"Double Chance",pick:"1X",odd:1.24,score:"1–2",won:0},
 ];
 // Mikeka ya nyuma (pamoja na code zake)
 const PAST_SLIPS = [
